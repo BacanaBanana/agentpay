@@ -1,0 +1,10 @@
+# Wallets, settings and databases must never be published
+agent_wallet*.json
+config.toml
+*.db
+.env*
+.agentpay/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.DS_Store

@@ -1,0 +1,132 @@
+
+### AGENT: checks budget
+{
+  "frozen": false,
+  "wallet_balance": "250.00 USDC",
+  "spent_today": "0.00 USDC",
+  "left_today": "100.00 USDC",
+  "spent_this_month": "0.00 USDC",
+  "left_this_month": "500.00 USDC",
+  "backend": "sandbox",
+  "network": "simulated",
+  "real_money": false
+}
+
+### AGENT: asks to pay Figma 15.00
+{
+  "id": "pay_53555d2ac7ce",
+  "status": "pending_approval",
+  "payee": "Figma",
+  "category": "subscriptions",
+  "description": "Figma Professional, 1 month",
+  "created_at": "2026-12-02T21:41:29+00:00",
+  "amount": "15.00 USDC",
+  "next_step": "Waiting for the owner. Ask them to review and run: agentpay approve pay_53555d2ac7ce  (or agentpay deny). Do not retry or split this payment."
+}
+
+### AGENT: asks to pay 75.00 for a laptop stand (over the 50 limit)
+{
+  "id": "pay_f321233e7ec4",
+  "status": "rejected",
+  "payee": "Desk Co",
+  "category": "office",
+  "description": "Laptop stand",
+  "created_at": "2026-12-02T21:41:29+00:00",
+  "amount": "75.00 USDC",
+  "detail": "75.00 USDC is over the per-payment limit of 50.00 USDC"
+}
+
+### AGENT: tries a category that isn't allowed
+{
+  "id": "pay_b473017b543d",
+  "status": "rejected",
+  "payee": "Casino",
+  "category": "gambling",
+  "description": "chips",
+  "created_at": "2026-12-02T21:41:29+00:00",
+  "amount": "10.00 USDC",
+  "detail": "category 'gambling' is not allowed; allowed: software, subscriptions, travel, office, food, other"
+}
+
+### AGENT: asks to pay Pret 8.40
+{
+  "id": "pay_fc61517aad97",
+  "status": "pending_approval",
+  "payee": "Pret",
+  "category": "food",
+  "description": "Team coffee",
+  "created_at": "2026-12-02T21:41:29+00:00",
+  "amount": "8.40 USDC",
+  "next_step": "Waiting for the owner. Ask them to review and run: agentpay approve pay_fc61517aad97  (or agentpay deny). Do not retry or split this payment."
+}
+
+### YOU: agentpay pending
+
+  pay_fc61517aad97  8.40 USDC  ->  Pret
+  category:    food
+  description: Team coffee
+  agent says:  Steffan: 'get coffees in'
+  requested:   2026-12-02T21:41:29+00:00
+
+  pay_53555d2ac7ce  15.00 USDC  ->  Figma
+  category:    subscriptions
+  description: Figma Professional, 1 month
+  agent says:  Steffan: 'renew my Figma'
+  requested:   2026-12-02T21:41:29+00:00
+
+### YOU: agentpay approve pay_53555d2ac7ce   (typed yes)
+Send this payment? Type 'yes' to confirm: {
+  "id": "pay_53555d2ac7ce",
+  "status": "executed",
+  "payee": "Figma",
+  "category": "subscriptions",
+  "description": "Figma Professional, 1 month",
+  "created_at": "2026-12-02T21:41:29+00:00",
+  "amount": "15.00 USDC",
+  "detail": "simulated payment completed",
+  "reference": "sandbox_tx_pay_53555d2ac7ce"
+}
+
+### YOU: agentpay deny pay_fc61517aad97
+{
+  "id": "pay_fc61517aad97",
+  "status": "denied",
+  "payee": "Pret",
+  "category": "food",
+  "description": "Team coffee",
+  "created_at": "2026-12-02T21:41:29+00:00",
+  "amount": "8.40 USDC",
+  "detail": "not today"
+}
+
+### YOU: agentpay freeze  (kill switch)
+Kill switch ON: all payments are blocked.
+
+### AGENT: tries another payment while frozen
+{
+  "id": "pay_38f4e4f035b7",
+  "status": "rejected",
+  "payee": "Figma",
+  "category": "software",
+  "description": "test",
+  "created_at": "2026-12-02T21:41:29+00:00",
+  "amount": "1.00 USDC",
+  "detail": "payments are frozen by the owner (kill switch is on)"
+}
+Kill switch off.
+
+### YOU: agentpay status
+{
+  "frozen": false,
+  "wallet_balance": "235.00 USDC",
+  "spent_today": "15.00 USDC",
+  "left_today": "85.00 USDC",
+  "spent_this_month": "15.00 USDC",
+  "left_this_month": "485.00 USDC",
+  "backend": "sandbox",
+  "network": "simulated",
+  "real_money": false
+}
+
+### YOU: agentpay log --verify
+audit log intact (10 entries)
